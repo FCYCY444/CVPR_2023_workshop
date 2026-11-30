@@ -13,3 +13,5 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: EVFR | https://github.com/jihun-yoon/EVFR.git | commit `48fbc78b3da7fadff9b94361bb1b596fafc12dfc` | license MIT（原 LICENSE 文件文本不完整；另附说明） | Default branch source snapshot
 - **IMPORTED**: WEDGE | https://github.com/infernolia/WEDGE.git | commit `b51657450e44ed366aa598a359215d7cfb6dbb13` | license 代码 GPL-3.0；数据 CC BY-NC-SA 4.0（不复制数据） | Code/ only, upstream README.md and LICENSE; no dataset or website
 - **IMPORTED**: cad | https://github.com/visinf/cad.git | commit `c440e4e9d0bc4930b8e65d7c2ad696463339d10a` | license Apache-2.0 | Default branch source snapshot
+- **Omitted file >20 MiB**: RepRFN/data/LSDIR_DIV2K_test_LR.zip
+- **IMPORTED**: RepRFN | https://github.com/laonafahaodange/RepRFN.git | commit `82fe2253198ca248f28e1fa745fb8f97f033b9fd` | license MIT | Default branch source snapshot
