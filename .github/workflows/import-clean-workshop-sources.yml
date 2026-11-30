@@ -1,0 +1,167 @@
+name: Import clean CVPR 2023 Workshop source snapshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-clean-workshop-sources.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: clean-cvpr2023-workshop-import
+  cancel-in-progress: false
+jobs:
+  copy-upstream-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out new aggregate repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Copy licensed sources one project at a time
+        shell: bash
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p import-reports
+          report="import-reports/fresh-cvpr2023-workshop-import.md"
+          if [ ! -f "$report" ]; then
+            printf '# CVPR 2023 Workshop new repository import report\n\n' > "$report"
+            printf 'Copying only the 19 permitted GitHub repositories from the two newly uploaded November 30, 2026 lists. No upstream scripts are executed.\n\n' >> "$report"
+          fi
+          imported=0
+          errors=0
+          while IFS='|' read -r folder url mode license || [ -n "$folder" ]; do
+            [ -n "$folder" ] || continue
+            echo "::group::Import $folder"
+            if [ ! -f "$folder/SOURCE.md" ]; then
+              echo "Missing source index file for $folder"
+              exit 1
+            fi
+            if [ -f "$folder/UPSTREAM_COMMIT.txt" ]; then
+              echo "Already imported $folder; skipping"
+              echo "::endgroup::"
+              continue
+            fi
+            temp="$(mktemp -d)"
+            ok=0
+            for attempt in 1 2 3; do
+              if git -c core.hooksPath=/dev/null clone --quiet --depth 1 --single-branch --filter=blob:none "$url" "$temp/upstream"; then
+                ok=1
+                break
+              fi
+              rm -rf "$temp/upstream"
+              sleep "$((attempt * 6))"
+            done
+            if [ "$ok" -ne 1 ]; then
+              printf -- '- **FAILED clone**: %s from %s\n' "$folder" "$url" >> "$report"
+              errors=$((errors + 1))
+              rm -rf "$temp"
+              echo "::endgroup::"
+              continue
+            fi
+            sha="$(git -C "$temp/upstream" rev-parse HEAD)"
+            rm -rf "$temp/upstream/.git"
+            if [ "$mode" = "code-only" ]; then
+              if [ ! -d "$temp/upstream/Code" ] || [ ! -f "$temp/upstream/LICENSE" ] || [ ! -f "$temp/upstream/README.md" ]; then
+                echo "WEDGE expected Code/, README.md and LICENSE not all found"
+                exit 1
+              fi
+              cp -a "$temp/upstream/Code" "$folder/Code"
+              cp "$temp/upstream/LICENSE" "$temp/upstream/README.md" "$folder/"
+              description="Code/ only, upstream README.md and LICENSE; no dataset or website"
+            else
+              if [ "$mode" = "full" ] || [ "$mode" = "mit-note" ]; then
+                if ! find "$temp/upstream" -maxdepth 1 -type f | grep -Eiq '/(LICENSE|LICENCE|COPYING)(\..*)?$'; then
+                  printf -- '- **SKIPPED; missing upstream license**: %s from %s\n' "$folder" "$url" >> "$report"
+                  errors=$((errors + 1))
+                  rm -rf "$temp"
+                  echo "::endgroup::"
+                  continue
+                fi
+              fi
+              cp "$folder/SOURCE.md" "$temp/SOURCE.md"
+              cp -a "$temp/upstream/." "$folder/"
+              cp "$temp/SOURCE.md" "$folder/SOURCE.md"
+              description="Default branch source snapshot"
+              if [ "$mode" = "gpl-readme" ]; then
+                if ! grep -Eiq 'GPL.?3|GPL.?v3|GNU General Public License' "$temp/upstream/README.md"; then
+                  echo "PerfPredRecV2 does not explicitly claim GPL v3 in README; halting"
+                  exit 1
+                fi
+                cp slim-neck-by-gsconv/LICENSE "$folder/LICENSE"
+                cat > "$folder/REDISTRIBUTION_LICENSE_NOTE.md" <<'GPL_NOTE'
+          The source repository states GPL-3.0 in its README.md but did not
+          contain a standalone LICENSE file. The GPL-3.0 LICENSE here is
+          included as accompanying license text (copied from the GPL-3.0
+          licensed slim-neck-by-gsconv source in this collection), and
+          was not originally present as a file in the PerfPredRecV2 repo.
+          Follow the original author's instructions and conditions.
+          GPL_NOTE
+              fi
+              if [ "$mode" = "mit-note" ]; then
+                cat > "$folder/REDISTRIBUTION_LICENSE_NOTE.md" <<'MIT_NOTE'
+          The EVFR original README states MIT, but the upstream LICENSE
+          appears to include an incomplete license text. It is preserved
+          unchanged here. Confirm the original author's full license
+          terms before relying on this copy for further distribution.
+          MIT_NOTE
+              fi
+            fi
+            while IFS= read -r file; do
+              [ -n "$file" ] || continue
+              name="${file#"$folder/"}"
+              printf -- '- **Omitted file >20 MiB**: %s/%s\n' "$folder" "$name" >> "$report"
+              rm -f "$file"
+            done < <(find "$folder" -type f -size +20M -print)
+            printf 'Upstream: %s\nCommit: %s\nMode: %s\n' "$url" "$sha" "$mode" > "$folder/UPSTREAM_COMMIT.txt"
+            printf -- '- **IMPORTED**: %s | %s | commit `%s` | license %s | %s\n' "$folder" "$url" "$sha" "$license" "$description" >> "$report"
+            git add -- "$folder" "$report"
+            if ! git diff --cached --quiet; then
+              git commit --quiet -m "Import CVPR 2023 workshop source: $folder"
+              pushed=0
+              for attempt in 1 2 3 4 5; do
+                if git push origin HEAD:main; then
+                  pushed=1
+                  break
+                fi
+                echo "Push retry $attempt for $folder"
+                sleep "$((attempt * 10))"
+              done
+              if [ "$pushed" -ne 1 ]; then
+                echo "FAILED pushing $folder after five attempts"
+                exit 1
+              fi
+            fi
+            imported=$((imported + 1))
+            rm -rf "$temp"
+            echo "::endgroup::"
+          done < .github/fresh-source-import.tsv
+          printf '\nThe 6 unverified-license repositories remain source-link-only (SOURCE.md). The two earlier extra projects were intentionally excluded.\n' >> "$report"
+          printf 'Git submodules, LFS objects, large files, checkpoints, external data and upstream git history are not assured to be present.\n' >> "$report"
+          git add -- "$report"
+          if ! git diff --cached --quiet; then
+            git commit -m "Finalize fresh CVPR 2023 workshop import report"
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              if git push origin HEAD:main; then
+                pushed=1
+                break
+              fi
+              sleep "$((attempt * 10))"
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "Failed pushing final report"
+              exit 1
+            fi
+          fi
+          echo "Fresh imports completed=$imported; failures=$errors"
+          if [ "$errors" -gt 0 ]; then
+            exit 1
+          fi
