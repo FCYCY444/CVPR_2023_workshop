@@ -22,3 +22,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: compensation_learning | https://github.com/tnt-LUH/compensation_learning.git | commit `b0364fdfdc1925047846ff0c663a14b1bffdfffe` | license Apache-2.0（上游 LICENSE） | Default branch source snapshot
 - **IMPORTED**: namedmask | https://github.com/NoelShin/namedmask.git | commit `c3c530abcaafb1daaa7234ab745b3d43528820a3` | license MIT | Default branch source snapshot
 - **IMPORTED**: Open-set-M2F | https://github.com/matejgrcic/Open-set-M2F.git | commit `1269a3e506291f4c812c54fc171571d125fc34e7` | license MIT，部分依赖有独立条款 | Default branch source snapshot
+- **IMPORTED**: PerfPredRecV2 | https://github.com/ifnspaml/PerfPredRecV2.git | commit `b8e3af8770be2e2575ce8d55239a1a0f44f7ea48` | license GPL-3.0（仓库 README 声明，原仓库无独立 LICENSE） | Default branch source snapshot
