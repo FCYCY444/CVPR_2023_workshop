@@ -20,3 +20,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: WS-DefSegNet | https://github.com/ic-qialanqian/WS-DefSegNet.git | commit `6d48bcf74ade841d7b165eb221a1175c66fa5d41` | license MIT | Default branch source snapshot
 - **IMPORTED**: zutis | https://github.com/NoelShin/zutis.git | commit `ba386c9015b3b3bb38cb36aa6b7c459c09f55819` | license MIT | Default branch source snapshot
 - **IMPORTED**: compensation_learning | https://github.com/tnt-LUH/compensation_learning.git | commit `b0364fdfdc1925047846ff0c663a14b1bffdfffe` | license Apache-2.0（上游 LICENSE） | Default branch source snapshot
+- **IMPORTED**: namedmask | https://github.com/NoelShin/namedmask.git | commit `c3c530abcaafb1daaa7234ab745b3d43528820a3` | license MIT | Default branch source snapshot
