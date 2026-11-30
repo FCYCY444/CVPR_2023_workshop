@@ -1,0 +1,19 @@
+DroneDetectron2|https://github.com/akhilpm/DroneDetectron2.git|full|MIT
+slim-neck-by-gsconv|https://github.com/alanli1997/slim-neck-by-gsconv.git|full|GPL-3.0
+attention-module|https://github.com/Jongchan/attention-module.git|full|MIT
+LocalizationLabelNoise|https://github.com/ifnspaml/LocalizationLabelNoise.git|full|MIT（上游 LICENSE）
+CFDP|https://github.com/Skhaki18/CFDP.git|full|MIT
+MobileViG|https://github.com/SLDGroup/MobileViG.git|full|Apache-2.0
+ECANet|https://github.com/BangguWu/ECANet.git|full|MIT
+EVFR|https://github.com/jihun-yoon/EVFR.git|mit-note|MIT（原 LICENSE 文件文本不完整；另附说明）
+WEDGE|https://github.com/infernolia/WEDGE.git|code-only|代码 GPL-3.0；数据 CC BY-NC-SA 4.0（不复制数据）
+cad|https://github.com/visinf/cad.git|full|Apache-2.0
+RepRFN|https://github.com/laonafahaodange/RepRFN.git|full|MIT
+flight-net|https://github.com/aselsan-research-imaging-team/flight-net.git|full|CC BY-NC-SA 4.0（非商业及相同方式共享限制）
+RegSeg|https://github.com/RolandGao/RegSeg.git|full|MIT
+WS-DefSegNet|https://github.com/ic-qialanqian/WS-DefSegNet.git|full|MIT
+zutis|https://github.com/NoelShin/zutis.git|full|MIT
+compensation_learning|https://github.com/tnt-LUH/compensation_learning.git|full|Apache-2.0（上游 LICENSE）
+namedmask|https://github.com/NoelShin/namedmask.git|full|MIT
+Open-set-M2F|https://github.com/matejgrcic/Open-set-M2F.git|full|MIT，部分依赖有独立条款
+PerfPredRecV2|https://github.com/ifnspaml/PerfPredRecV2.git|gpl-readme|GPL-3.0（仓库 README 声明，原仓库无独立 LICENSE）
