@@ -18,3 +18,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: flight-net | https://github.com/aselsan-research-imaging-team/flight-net.git | commit `8222acb94b99c70b80caa1830775d073548105ba` | license CC BY-NC-SA 4.0（非商业及相同方式共享限制） | Default branch source snapshot
 - **IMPORTED**: RegSeg | https://github.com/RolandGao/RegSeg.git | commit `0f61c66dd9fa1bbf751a44732d9b333fdb1945b4` | license MIT | Default branch source snapshot
 - **IMPORTED**: WS-DefSegNet | https://github.com/ic-qialanqian/WS-DefSegNet.git | commit `6d48bcf74ade841d7b165eb221a1175c66fa5d41` | license MIT | Default branch source snapshot
+- **IMPORTED**: zutis | https://github.com/NoelShin/zutis.git | commit `ba386c9015b3b3bb38cb36aa6b7c459c09f55819` | license MIT | Default branch source snapshot
