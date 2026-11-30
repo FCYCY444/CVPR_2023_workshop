@@ -1,0 +1,3 @@
+Upstream: https://github.com/RolandGao/RegSeg.git
+Commit: 0f61c66dd9fa1bbf751a44732d9b333fdb1945b4
+Mode: full

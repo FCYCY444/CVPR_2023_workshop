@@ -16,3 +16,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **Omitted file >20 MiB**: RepRFN/data/LSDIR_DIV2K_test_LR.zip
 - **IMPORTED**: RepRFN | https://github.com/laonafahaodange/RepRFN.git | commit `82fe2253198ca248f28e1fa745fb8f97f033b9fd` | license MIT | Default branch source snapshot
 - **IMPORTED**: flight-net | https://github.com/aselsan-research-imaging-team/flight-net.git | commit `8222acb94b99c70b80caa1830775d073548105ba` | license CC BY-NC-SA 4.0（非商业及相同方式共享限制） | Default branch source snapshot
+- **IMPORTED**: RegSeg | https://github.com/RolandGao/RegSeg.git | commit `0f61c66dd9fa1bbf751a44732d9b333fdb1945b4` | license MIT | Default branch source snapshot
