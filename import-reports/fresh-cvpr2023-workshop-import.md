@@ -10,3 +10,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: CFDP | https://github.com/Skhaki18/CFDP.git | commit `eac8a7b3a0f3392a46400d7857aa4a638f30bf33` | license MIT | Default branch source snapshot
 - **IMPORTED**: MobileViG | https://github.com/SLDGroup/MobileViG.git | commit `087df4f4fc11d04a26af2d5eea746eeb538014b9` | license Apache-2.0 | Default branch source snapshot
 - **IMPORTED**: ECANet | https://github.com/BangguWu/ECANet.git | commit `b332f6b3e6e2afe8a3287dc8ee8440a0fbec74c4` | license MIT | Default branch source snapshot
+- **IMPORTED**: EVFR | https://github.com/jihun-yoon/EVFR.git | commit `48fbc78b3da7fadff9b94361bb1b596fafc12dfc` | license MIT（原 LICENSE 文件文本不完整；另附说明） | Default branch source snapshot
