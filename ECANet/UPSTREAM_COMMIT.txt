@@ -1,0 +1,3 @@
+Upstream: https://github.com/BangguWu/ECANet.git
+Commit: b332f6b3e6e2afe8a3287dc8ee8440a0fbec74c4
+Mode: full
