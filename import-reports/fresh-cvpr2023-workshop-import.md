@@ -15,3 +15,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: cad | https://github.com/visinf/cad.git | commit `c440e4e9d0bc4930b8e65d7c2ad696463339d10a` | license Apache-2.0 | Default branch source snapshot
 - **Omitted file >20 MiB**: RepRFN/data/LSDIR_DIV2K_test_LR.zip
 - **IMPORTED**: RepRFN | https://github.com/laonafahaodange/RepRFN.git | commit `82fe2253198ca248f28e1fa745fb8f97f033b9fd` | license MIT | Default branch source snapshot
+- **IMPORTED**: flight-net | https://github.com/aselsan-research-imaging-team/flight-net.git | commit `8222acb94b99c70b80caa1830775d073548105ba` | license CC BY-NC-SA 4.0（非商业及相同方式共享限制） | Default branch source snapshot
