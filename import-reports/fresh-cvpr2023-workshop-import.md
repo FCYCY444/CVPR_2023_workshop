@@ -5,3 +5,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: DroneDetectron2 | https://github.com/akhilpm/DroneDetectron2.git | commit `4561181c196e5dad5a2916c3fea988307de2e833` | license MIT | Default branch source snapshot
 - **Omitted file >20 MiB**: slim-neck-by-gsconv/pre_trained_weights/GS-scaled-v4-DOTA1.pt
 - **IMPORTED**: slim-neck-by-gsconv | https://github.com/alanli1997/slim-neck-by-gsconv.git | commit `56813dd43394e608ee49f00d4dfdff5eb666ad18` | license GPL-3.0 | Default branch source snapshot
+- **IMPORTED**: attention-module | https://github.com/Jongchan/attention-module.git | commit `459efad0e05ee7dde50c41ca10a3d0800bc3792a` | license MIT | Default branch source snapshot

@@ -1,0 +1,3 @@
+Upstream: https://github.com/Jongchan/attention-module.git
+Commit: 459efad0e05ee7dde50c41ca10a3d0800bc3792a
+Mode: full
