@@ -6,3 +6,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **Omitted file >20 MiB**: slim-neck-by-gsconv/pre_trained_weights/GS-scaled-v4-DOTA1.pt
 - **IMPORTED**: slim-neck-by-gsconv | https://github.com/alanli1997/slim-neck-by-gsconv.git | commit `56813dd43394e608ee49f00d4dfdff5eb666ad18` | license GPL-3.0 | Default branch source snapshot
 - **IMPORTED**: attention-module | https://github.com/Jongchan/attention-module.git | commit `459efad0e05ee7dde50c41ca10a3d0800bc3792a` | license MIT | Default branch source snapshot
+- **IMPORTED**: LocalizationLabelNoise | https://github.com/ifnspaml/LocalizationLabelNoise.git | commit `043726facf11343fef1492748db018696ff91be5` | license MIT（上游 LICENSE） | Default branch source snapshot
