@@ -8,3 +8,4 @@ Copying only the 19 permitted GitHub repositories from the two newly uploaded No
 - **IMPORTED**: attention-module | https://github.com/Jongchan/attention-module.git | commit `459efad0e05ee7dde50c41ca10a3d0800bc3792a` | license MIT | Default branch source snapshot
 - **IMPORTED**: LocalizationLabelNoise | https://github.com/ifnspaml/LocalizationLabelNoise.git | commit `043726facf11343fef1492748db018696ff91be5` | license MIT（上游 LICENSE） | Default branch source snapshot
 - **IMPORTED**: CFDP | https://github.com/Skhaki18/CFDP.git | commit `eac8a7b3a0f3392a46400d7857aa4a638f30bf33` | license MIT | Default branch source snapshot
+- **IMPORTED**: MobileViG | https://github.com/SLDGroup/MobileViG.git | commit `087df4f4fc11d04a26af2d5eea746eeb538014b9` | license Apache-2.0 | Default branch source snapshot
